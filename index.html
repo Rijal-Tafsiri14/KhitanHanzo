@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Walimatul Khitan - M Syairazy Hanzholah</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --warm-ivory: #FAF7F2;
+      --cream: #F4EFE6;
+      --soft-brown: #5C4F43;
+      --muted-gold: #C8A97E;
+      --sage-green: #8F9E8B;
+    }
+
+    body {
+      background-color: var(--warm-ivory);
+      color: var(--soft-brown);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif-heading {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .font-handwriting {
+      font-family: 'Alex Brush', cursive;
+    }
+
+    /* Pola latar belakang geometris halus */
+    .bg-pattern {
+      background-image: radial-gradient(rgba(200, 169, 126, 0.15) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Lengkungan khas arsitektur Islami (Arch Frame) */
+    .arch-frame {
+      border-top-left-radius: 140px;
+      border-top-right-radius: 140px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+    }
+
+    /* Animasi tirai pembuka */
+    .curtain-close {
+      transform: translateY(-100%);
+      transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    /* Animasi melayang halus */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Rotasi polaroid scrapbook */
+    .rotate-left { transform: rotate(-2.5deg); }
+    .rotate-right { transform: rotate(2deg); }
+  </style>
+</head>
+<body class="bg-pattern antialiased selection:bg-[#C8A97E]/30">
+
+  <!-- ===============================
+       1. OPENING CURTAIN / SCREEN
+       =============================== -->
+  <div id="opening-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FAF7F2] px-6 text-center transition-all duration-1000">
+    <div class="relative w-full max-w-sm rounded-t-[140px] rounded-b-3xl border border-[#C8A97E]/40 bg-[#F4EFE6]/95 px-6 py-12 shadow-2xl backdrop-blur-sm">
+      <p class="font-serif-heading text-base italic text-[#8F9E8B]">
+        Assalamu'alaikum Warahmatullahi Wabarakatuh
+      </p>
+      
+      <span class="my-4 block text-xs font-semibold uppercase tracking-[0.3em] text-[#C8A97E]">
+        You're Invited
+      </span>
+
+      <h1 class="font-serif-heading text-4xl font-bold tracking-tight text-[#5C4F43] md:text-5xl">
+        Walimatul Khitan
+      </h1>
+
+      <div class="my-6 flex justify-center">
+        <div class="h-32 w-32 overflow-hidden rounded-full border-2 border-[#C8A97E]/50 p-1 shadow-md">
+          <img src="https://cdn.phototourl.com/free/2026-08-09-0483de79-bee5-487e-b51e-e26cb777a143.jpg" alt="Rayyan" class="h-full w-full rounded-full object-cover">
+        </div>
+      </div>
+
+      <h2 class="font-serif-heading text-3xl font-semibold text-[#5C4F43]">
+        M Syairazy Hanzholah
+    
+      </h2>
+      <p class="mt-1 text-xs uppercase tracking-widest text-[#8C7A6B]">
+        Sabtu, 29 Agustus 2026
+      </p>
+
+      <button onclick="openInvitation()" class="group mt-8 inline-flex items-center gap-2.5 rounded-full bg-[#5C4F43] px-8 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#FAF7F2] shadow-lg transition-all duration-300 hover:bg-[#8F9E8B] hover:shadow-xl active:scale-95">
+        <span>Buka Undangan</span>
+        <i class="fa-solid fa-envelope-open transition-transform group-hover:translate-x-1"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===============================
+       KONTEN UTAMA UNDANGAN
+       =============================== -->
+  <main id="main-content" class="mx-auto max-w-2xl pb-32 opacity-0 transition-opacity duration-1000">
+
+    <!-- 2. HERO SECTION -->
+    <section id="hero" class="relative flex min-h-screen flex-col items-center justify-center px-6 pt-20 text-center">
+      <span class="text-xs font-semibold uppercase tracking-[0.3em] text-[#C8A97E]">
+        Walimatul Khitan
+      </span>
+      <h1 class="font-serif-heading mt-2 text-5xl font-bold text-[#5C4F43] md:text-6xl">
+        M Syairazy Hanzholah
+      </h1>
+      <p class="mt-3 text-sm font-light text-[#5C4F43]/80 md:text-base">
+        Putra tercinta dari <br>
+        <strong class="font-medium text-[#5C4F43]">Bpk. Jepri (Jawa) & Ibu Intan/Cece (Bp Jali)</strong>
+      </p>
+
+      <!-- Arch Photo Frame -->
+      <div class="my-10 animate-float">
+        <div class="arch-frame relative mx-auto h-80 w-64 overflow-hidden border-4 border-white bg-[#F4EFE6] shadow-xl md:h-96 md:w-72">
+          <img src="https://cdn.phototourl.com/free/2026-08-09-0483de79-bee5-487e-b51e-e26cb777a143.jpg" alt="Foto Anak" class="h-full w-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#5C4F43]/40 via-transparent to-transparent"></div>
+        </div>
+      </div>
+
+      <div class="rounded-full border border-[#C8A97E]/40 bg-white/80 px-6 py-2.5 shadow-sm backdrop-blur-sm">
+        <p class="font-serif-heading text-lg font-semibold tracking-wide text-[#5C4F43]">
+          Sabtu, 29 Agustus 2026
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. OPENING QUOTE / AYAT -->
+    <section class="mx-6 my-16 rounded-3xl border border-[#C8A97E]/30 bg-[#F4EFE6]/80 p-8 text-center shadow-sm">
+      <i class="fa-solid fa-quote-right mx-auto text-2xl text-[#C8A97E]/70"></i>
+      <p class="font-serif-heading my-4 text-xl italic leading-relaxed text-[#5C4F43]">
+        "Ya Tuhanku, jadikanlah aku dan anak cucuku orang-orang yang tetap mendirikan shalat, ya Tuhan kami, perkenankanlah doaku."
+      </p>
+      <p class="text-xs font-semibold uppercase tracking-wider text-[#8F9E8B]">(QS. Ibrahim: 40)</p>
+      <div class="mx-auto my-6 h-px w-24 bg-[#C8A97E]/40"></div>
+      <p class="text-sm font-light leading-relaxed text-[#5C4F43]/80">
+        Semoga menjadi anak yang sholeh, berbakti kepada kedua orang tua, dan selalu berada dalam bimbingan serta lindungan Allah SWT.
+      </p>
+    </section>
+
+    <!-- 4. ABOUT THE CELEBRATION -->
+    <section class="my-20 px-6 text-center">
+      <span class="font-handwriting text-3xl text-[#C8A97E]">With Gratitude</span>
+      <h2 class="font-serif-heading mt-1 text-3xl font-bold text-[#5C4F43]">Syukur & Doa</h2>
+      <p class="mx-auto mt-4 max-w-md text-sm font-light leading-relaxed text-[#5C4F43]/80">
+        Dengan memohon ridho dan rahmat Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu dalam acara khitanan putra kami.
+      </p>
+    </section>
+
+    <!-- 5. COUNTDOWN MENUJU HARI ACARA -->
+    <section class="my-16 px-6">
+      <div class="rounded-3xl bg-[#8F9E8B] p-8 text-center text-white shadow-lg">
+        <p class="text-xs uppercase tracking-[0.25em] text-white/80">Counting Down to The Day</p>
+        <h3 class="font-serif-heading mt-2 text-3xl font-bold">Menuju Hari Bahagia</h3>
+
+        <div id="countdown-wrapper" class="mt-8 grid grid-cols-4 gap-3 text-center">
+          <div class="rounded-2xl bg-white/10 p-3 backdrop-blur-md">
+            <p id="cd-days" class="font-serif-heading text-3xl font-bold">00</p>
+            <p class="text-[10px] uppercase tracking-wider text-white/80">Hari</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-3 backdrop-blur-md">
+            <p id="cd-hours" class="font-serif-heading text-3xl font-bold">00</p>
+            <p class="text-[10px] uppercase tracking-wider text-white/80">Jam</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-3 backdrop-blur-md">
+            <p id="cd-minutes" class="font-serif-heading text-3xl font-bold">00</p>
+            <p class="text-[10px] uppercase tracking-wider text-white/80">Menit</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-3 backdrop-blur-md">
+            <p id="cd-seconds" class="font-serif-heading text-3xl font-bold">00</p>
+            <p class="text-[10px] uppercase tracking-wider text-white/80">Detik</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 & 7. EVENT DETAILS & LOKASI -->
+    <section id="event" class="my-20 px-6">
+      <div class="text-center">
+        <span class="font-handwriting text-3xl text-[#C8A97E]">The Celebration</span>
+        <h2 class="font-serif-heading mt-1 text-3xl font-bold text-[#5C4F43]">Rangkaian Acara</h2>
+      </div>
+
+      <div class="mt-8 space-y-6">
+
+        <!-- Kartu Resepsi -->
+        <div class="rounded-3xl border border-[#C8A97E]/30 bg-[#F4EFE6] p-6 shadow-sm">
+          <div class="flex items-center gap-3.5">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#8F9E8B] shadow-xs">
+              <i class="fa-solid fa-map-location-dot text-lg"></i>
+            </div>
+            <div>
+              <h3 class="font-serif-heading text-xl font-bold text-[#5C4F43]">Syukuran</h3>
+              <p class="text-xs font-semibold text-[#8F9E8B]">Sabtu, 29 Agustus 2026</p>
+            </div>
+          </div>
+          <div class="mt-4 space-y-1.5 text-sm text-[#5C4F43]/90">
+            <p><i class="fa-regular fa-clock mr-2 text-[#C8A97E]"></i>10:00 - Selesai</p>
+            <p><i class="fa-solid fa-location-dot mr-2 text-[#C8A97E]"></i>Kediaman Keluarga Jepri & Intan</p>
+            <p class="pl-5 text-xs text-[#5C4F43]/60">Perumahan Periuk Damai Jl.Sejahtera Utama RR 02/08</p>
+          </div>
+          
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="https://maps.app.goo.gl/HqbSUVdcvXpZ7eUbA" target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#5C4F43] px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-white transition hover:bg-[#8F9E8B]">
+              <i class="fa-solid fa-location-arrow"></i>
+              <span>Buka Google Maps</span>
+            </a>
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Khitanan+Rayyan+Malik+Al-Fatih&details=Walimatul+Khitan+%26+Resepsi&location=Hotel+Grand+Ivory+Jakarta&dates=20260920T010000Z/20260920T070000Z" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full border border-[#5C4F43] bg-white px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-[#5C4F43] transition hover:bg-[#5C4F43] hover:text-white">
+              <i class="fa-regular fa-calendar-plus"></i>
+              <span>Simpan Kalender</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PHOTO GALLERY (SCRAPBOOK STYLE) -->
+    <section id="gallery" class="my-20 px-6">
+      <div class="text-center">
+        <span class="font-handwriting text-3xl text-[#C8A97E]">Little Moments</span>
+        <h2 class="font-serif-heading mt-1 text-3xl font-bold text-[#5C4F43]">Galeri Kenangan</h2>
+        <p class="mt-1 text-xs font-light text-[#5C4F43]/70">Klik foto untuk melihat ukuran penuh</p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 gap-6">
+        <!-- Foto 1 -->
+        <div onclick="openLightbox('https://cdn.phototourl.com/free/2026-08-09-e5c32174-8110-48bb-9b0b-78633675575e.jpg')" class="rotate-left cursor-pointer rounded-2xl border-4 border-white bg-white p-2 shadow-md transition hover:scale-105">
+          <div class="h-44 w-full overflow-hidden rounded-lg">
+            <img src="https://cdn.phototourl.com/free/2026-08-09-e5c32174-8110-48bb-9b0b-78633675575e.jpg" alt="Moment 1" class="h-full w-full object-cover">
+          </div>
+          <p class="font-handwriting mt-2 text-center text-lg text-[#5C4F43]">Always curious</p>
+        </div>
+
+        <!-- Foto 2 -->
+        <div onclick="openLightbox('https://cdn.phototourl.com/free/2026-08-09-61d59dae-f66b-4edc-b2a9-4403404eef6a.jpg')" class="rotate-right cursor-pointer rounded-2xl border-4 border-white bg-white p-2 shadow-md transition hover:scale-105">
+          <div class="h-44 w-full overflow-hidden rounded-lg">
+            <img src="https://cdn.phototourl.com/free/2026-08-09-61d59dae-f66b-4edc-b2a9-4403404eef6a.jpg" alt="Moment 2" class="h-full w-full object-cover">
+          </div>
+          <p class="font-handwriting mt-2 text-center text-lg text-[#5C4F43]">Little sunshine</p>
+        </div>
+
+        <!-- Foto 3 -->
+        <div onclick="openLightbox('https://cdn.phototourl.com/free/2026-08-09-615123d1-0c9c-4537-a003-66238f9a2715.jpg')" class="rotate-right cursor-pointer rounded-2xl border-4 border-white bg-white p-2 shadow-md transition hover:scale-105">
+          <div class="h-44 w-full overflow-hidden rounded-lg">
+            <img src="https://cdn.phototourl.com/free/2026-08-09-615123d1-0c9c-4537-a003-66238f9a2715.jpg" alt="Moment 3" class="h-full w-full object-cover">
+          </div>
+          <p class="font-handwriting mt-2 text-center text-lg text-[#5C4F43]">Father's steps</p>
+        </div>
+
+        <!-- Foto 4 -->
+        <div onclick="openLightbox('https://cdn.phototourl.com/free/2026-08-09-a227f784-dbfb-4baa-8775-179d9bb25c3f.jpg')" class="rotate-left cursor-pointer rounded-2xl border-4 border-white bg-white p-2 shadow-md transition hover:scale-105">
+          <div class="h-44 w-full overflow-hidden rounded-lg">
+            <img src="https://cdn.phototourl.com/free/2026-08-09-a227f784-dbfb-4baa-8775-179d9bb25c3f.jpg" alt="Moment 4" class="h-full w-full object-cover">
+          </div>
+          <p class="font-handwriting mt-2 text-center text-lg text-[#5C4F43]">Mother's prayer</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. RSVP SECTION -->
+    <section id="rsvp" class="my-20 px-6">
+      <div class="rounded-3xl border border-[#C8A97E]/30 bg-[#F4EFE6] p-8 shadow-sm">
+        <div class="text-center">
+          <span class="font-handwriting text-3xl text-[#C8A97E]">Will You Join Us?</span>
+          <h2 class="font-serif-heading mt-1 text-2xl font-bold text-[#5C4F43]">Konfirmasi Kehadiran</h2>
+          <p class="mt-1 text-xs font-light text-[#5C4F43]/70">Mohon konfirmasi kesediaan Anda untuk hadir</p>
+        </div>
+
+        <form id="rsvp-form" onsubmit="handleRsvp(event)" class="mt-6 space-y-4 text-left">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-[#5C4F43]/80">Nama Lengkap</label>
+            <input type="text" id="rsvp-name" required placeholder="Contoh: Bpk. Ahmad & Keluarga" class="mt-1.5 w-full rounded-xl border border-[#C8A97E]/40 bg-white px-4 py-3 text-sm outline-none focus:border-[#5C4F43]">
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-[#5C4F43]/80">Kehadiran</label>
+              <select id="rsvp-status" class="mt-1.5 w-full rounded-xl border border-[#C8A97E]/40 bg-white px-3 py-3 text-sm outline-none">
+                <option value="InsyaAllah Hadir">InsyaAllah Hadir</option>
+                <option value="Maaf, Tidak Bisa">Maaf, Tidak Bisa</option>
+                <option value="Masih Diusahakan">Masih Diusahakan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-[#5C4F43]/80">Jumlah Tamu</label>
+              <select id="rsvp-count" class="mt-1.5 w-full rounded-xl border border-[#C8A97E]/40 bg-white px-3 py-3 text-sm outline-none">
+                <option value="1">1 Orang</option>
+                <option value="2">2 Orang</option>
+                <option value="3">3+ Orang</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="rsvp-btn" class="w-full rounded-xl bg-[#5C4F43] py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-white shadow-md transition hover:bg-[#8F9E8B] active:scale-95">
+            Kirim Konfirmasi
+          </button>
+        </form>
+
+        <p id="rsvp-success" class="mt-4 hidden text-center text-sm font-medium text-[#8F9E8B]">
+          ✓ Terima kasih! Konfirmasi kehadiran Anda telah tersimpan di database kami.
+        </p>
+      </div>
+    </section>
+
+    <!-- 11. WISHES / GUESTBOOK DIGITAL -->
+    <section class="my-20 px-6">
+      <div class="text-center">
+        <span class="font-handwriting text-3xl text-[#C8A97E]">Your Prayers Mean So Much</span>
+        <h2 class="font-serif-heading mt-1 text-3xl font-bold text-[#5C4F43]">Doa & Ucapan</h2>
+      </div>
+
+      <form id="wish-form" onsubmit="handleWish(event)" class="mt-6 space-y-3 rounded-2xl border border-[#C8A97E]/30 bg-white p-5 shadow-sm">
+        <input type="text" id="wish-name" required placeholder="Nama Anda" class="w-full rounded-xl border border-[#C8A97E]/30 px-4 py-2.5 text-sm outline-none focus:border-[#5C4F43]">
+        <textarea id="wish-text" required rows="2" placeholder="Tuliskan doa untuk Rayyan..." class="w-full rounded-xl border border-[#C8A97E]/30 px-4 py-2.5 text-sm outline-none focus:border-[#5C4F43]"></textarea>
+        <button type="submit" id="wish-btn" class="inline-flex items-center gap-2 rounded-xl bg-[#5C4F43] px-5 py-2.5 text-xs font-medium uppercase tracking-wider text-white transition hover:bg-[#8F9E8B]">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Kirim Doa</span>
+        </button>
+      </form>
+
+      <!-- Daftar Ucapan -->
+      <div id="wishes-list" class="mt-6 max-h-80 space-y-3 overflow-y-auto pr-1">
+        <div class="p-4 text-center text-xs text-[#5C4F43]/60">
+          <i class="fa-solid fa-spinner fa-spin mr-2"></i>Memuat doa dari Google Sheets...
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 & 13. THANK YOU & CLOSING -->
+    <section class="my-16 px-6 text-center">
+      <div class="mx-auto h-24 w-24 overflow-hidden rounded-full border-2 border-[#C8A97E]/50 shadow-md">
+        <img src="https://cdn.phototourl.com/free/2026-08-09-0483de79-bee5-487e-b51e-e26cb777a143.jpg" alt="Rayyan" class="h-full w-full object-cover">
+      </div>
+      <h2 class="font-serif-heading mt-4 text-3xl font-bold text-[#5C4F43]">Terima Kasih</h2>
+      <p class="mx-auto mt-2 max-w-sm text-xs font-light leading-relaxed text-[#5C4F43]/80">
+        Atas doa, kasih sayang, dan kehadiran Bapak/Ibu/Saudara/i. Semoga langkah kecil ini menjadi awal dari perjalanan yang penuh keberkahan.
+      </p>
+
+      <div class="my-8 h-px bg-[#C8A97E]/30"></div>
+
+      <p class="font-serif-heading text-xl italic text-[#8F9E8B]">Barakallahu fiikum</p>
+      <p class="font-handwriting mt-1 text-4xl text-[#C8A97E]">M Syairazy Hanzholah</p>
+      <p class="mt-2 text-xs uppercase tracking-widest text-[#5C4F43]/70">Sabtu , 29 Agustus 2026</p>
+    </section>
+
+  </main>
+
+  <!-- ===============================
+       BOTTOM FLOATING NAVIGATION
+       =============================== -->
+  <nav class="fixed bottom-5 left-1/2 z-40 -translate-x-1/2 rounded-full border border-[#C8A97E]/40 bg-[#5C4F43]/95 px-6 py-3 shadow-xl backdrop-blur-md">
+    <ul class="flex items-center gap-7 text-white">
+      <li>
+        <a href="#hero" class="flex flex-col items-center gap-0.5 text-[10px] uppercase tracking-wider hover:text-[#C8A97E]">
+          <i class="fa-solid fa-house text-sm"></i>
+          <span>Home</span>
+        </a>
+      </li>
+      <li>
+        <a href="#event" class="flex flex-col items-center gap-0.5 text-[10px] uppercase tracking-wider hover:text-[#C8A97E]">
+          <i class="fa-regular fa-calendar text-sm"></i>
+          <span>Acara</span>
+        </a>
+      </li>
+      <li>
+        <a href="#gallery" class="flex flex-col items-center gap-0.5 text-[10px] uppercase tracking-wider hover:text-[#C8A97E]">
+          <i class="fa-regular fa-images text-sm"></i>
+          <span>Galeri</span>
+        </a>
+      </li>
+      <li>
+        <a href="#rsvp" class="flex flex-col items-center gap-0.5 text-[10px] uppercase tracking-wider hover:text-[#C8A97E]">
+          <i class="fa-regular fa-envelope text-sm"></i>
+          <span>RSVP</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ===============================
+       FLOATING MUSIC TOGGLE
+       =============================== -->
+  <button onclick="toggleAudio()" class="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-[#C8A97E] bg-white text-[#5C4F43] shadow-lg transition hover:scale-105">
+    <i id="icon-volume" class="fa-solid fa-volume-high text-lg"></i>
+  </button>
+
+  <!-- AUDIO INSTRUMENTAL LATAR -->
+  <audio id="bg-audio" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/16/audio_db6591201e.mp3?filename=warm-memories-111306.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ===============================
+       MODAL LIGHTBOX FULLSCREEN
+       =============================== -->
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+    <button onclick="closeLightbox()" class="absolute right-6 top-6 rounded-full bg-white/10 p-2 text-white hover:bg-white/20">
+      <i class="fa-solid fa-xmark text-xl"></i>
+    </button>
+    <img id="lightbox-img" src="" alt="Zoom Foto" class="max-h-[85vh] max-w-full rounded-xl object-contain shadow-2xl">
+  </div>
+
+  <!-- ===============================
+       LOGIKA JAVASCRIPT & GOOGLE SHEETS
+       =============================== -->
+  <script>
+    // URL Web App Google Apps Script dari kamu
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw1kDPqft4m96wmVDwt4Iq9Y0b19qEq3VNEYQDcEbo1_SADBo-1f8xDB1zxOPV5T0pO/exec";
+
+    // 1. Membuka Undangan & Autoplay Musik + Muat Doa
+    function openInvitation() {
+      const curtain = document.getElementById('opening-screen');
+      const mainContent = document.getElementById('main-content');
+      const audio = document.getElementById('bg-audio');
+
+      curtain.classList.add('curtain-close');
+      mainContent.classList.remove('opacity-0');
+
+      audio.play().catch(() => {
+        console.log("Autoplay audio membutuhkan interaksi klik di browser.");
+      });
+
+      // Langsung panggil data doa dari Google Sheets saat undangan dibuka
+      fetchWishes();
+    }
+
+    // 2. Toggle Musik
+    function toggleAudio() {
+      const audio = document.getElementById('bg-audio');
+      const icon = document.getElementById('icon-volume');
+
+      if (audio.paused) {
+        audio.play();
+        icon.className = 'fa-solid fa-volume-high text-lg';
+      } else {
+        audio.pause();
+        icon.className = 'fa-solid fa-volume-xmark text-lg';
+      }
+    }
+
+    // 3. Real-time Countdown (Target: 20 September 2026, 08:00 WIB)
+    const targetDate = new Date("2026-08-29T10:00:00+07:00").getTime();
+    
+    const cdInterval = setInterval(() => {
+      const now = new Date().getTime();
+      const difference = targetDate - now;
+
+      if (difference <= 0) {
+        clearInterval(cdInterval);
+        document.getElementById('countdown-wrapper').innerHTML = 
+          '<p class="col-span-4 font-serif-heading text-lg italic text-white">Alhamdulillah, hari yang dinantikan telah tiba.</p>';
+        return;
+      }
+
+      document.getElementById('cd-days').textContent = String(Math.floor(difference / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(Math.floor((difference % (1000 * 60)) / 1000)).padStart(2, '0');
+    }, 1000);
+
+    // 4. Modal Lightbox
+    function openLightbox(url) {
+      const modal = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = url;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 5. MENGAMBIL DATA DOA DARI GOOGLE SHEETS
+    async function fetchWishes() {
+      const list = document.getElementById('wishes-list');
+      try {
+        const response = await fetch(SCRIPT_URL);
+        const data = await response.json();
+        list.innerHTML = '';
+        
+        if (data && data.length > 0) {
+          data.forEach(item => {
+            if (!item.name || !item.message || item.message === "-") return;
+            
+            const card = document.createElement('div');
+            card.className = 'rounded-xl border border-[#C8A97E]/20 bg-[#F4EFE6]/60 p-4 shadow-xs';
+            card.innerHTML = `
+              <div class="flex items-center justify-between">
+                <span class="font-serif-heading text-base font-semibold text-[#5C4F43]">${item.name}</span>
+                <span class="text-[10px] uppercase text-[#5C4F43]/60">${item.timestamp || 'Baru saja'}</span>
+              </div>
+              <p class="mt-1 text-xs leading-relaxed text-[#5C4F43]/80">${item.message}</p>
+            `;
+            list.appendChild(card);
+          });
+        } else {
+          list.innerHTML = '<p class="text-center text-xs text-[#5C4F43]/60 py-4">Belum ada ucapan. Jadilah yang pertama memberikan doa!</p>';
+        }
+      } catch (error) {
+        console.log("Gagal memuat doa:", error);
+        list.innerHTML = '<p class="text-center text-xs text-[#5C4F43]/60 py-4">Gagal memuat daftar doa saat ini.</p>';
+      }
+    }
+
+    // 6. MENGIRIM RSVP KE GOOGLE SHEETS
+    async function handleRsvp(e) {
+      e.preventDefault();
+      const form = document.getElementById('rsvp-form');
+      const successMsg = document.getElementById('rsvp-success');
+      const btn = document.getElementById('rsvp-btn');
+      
+      const name = document.getElementById('rsvp-name').value;
+      const status = document.getElementById('rsvp-status').value;
+      const count = document.getElementById('rsvp-count').value;
+
+      const payload = {
+        name: name,
+        status: `${status} (${count} Orang)`,
+        message: "-"
+      };
+
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Mengirim...';
+      btn.disabled = true;
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload)
+        });
+
+        form.classList.add('hidden');
+        successMsg.classList.remove('hidden');
+      } catch (error) {
+        console.log("Gagal mengirim RSVP:", error);
+        alert("Terjadi kesalahan saat mengirim RSVP. Coba lagi ya.");
+        btn.innerHTML = 'Kirim Konfirmasi';
+        btn.disabled = false;
+      }
+    }
+
+    // 7. MENGIRIM DOA & UCAPAN KE GOOGLE SHEETS
+    async function handleWish(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('wish-name');
+      const textInput = document.getElementById('wish-text');
+      const list = document.getElementById('wishes-list');
+      const btn = document.getElementById('wish-btn');
+
+      if (!nameInput.value || !textInput.value) return;
+
+      const payload = {
+        name: nameInput.value,
+        status: "Doa & Ucapan",
+        message: textInput.value
+      };
+
+      const originalBtnText = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Mengirim...</span>';
+      btn.disabled = true;
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload)
+        });
+
+        // Tampilkan langsung di layar pengguna (Optimistic UI)
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border border-[#C8A97E]/20 bg-[#F4EFE6]/60 p-4 shadow-xs';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-serif-heading text-base font-semibold text-[#5C4F43]">${nameInput.value}</span>
+            <span class="text-[10px] uppercase text-[#5C4F43]/60">Baru saja</span>
+          </div>
+          <p class="mt-1 text-xs leading-relaxed text-[#5C4F43]/80">${textInput.value}</p>
+        `;
+        list.prepend(card);
+
+        nameInput.value = '';
+        textInput.value = '';
+      } catch (error) {
+        console.log("Gagal mengirim doa:", error);
+        alert("Terjadi kesalahan saat mengirim doa.");
+      } finally {
+        btn.innerHTML = originalBtnText;
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
